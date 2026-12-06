@@ -17,7 +17,6 @@ export interface RocketLeagueInGame {
 }
 
 export interface OverwatchMatchData {
-  ft: number;
   scores: Scores;
   current_map_index: number;
   curr: MatchMap;
@@ -30,7 +29,6 @@ export interface ValorantMatchData {
 }
 
 export interface RocketLeagueMatchData {
-  ft: number;
   scores: Scores;
   in_game: RocketLeagueInGame;
 }

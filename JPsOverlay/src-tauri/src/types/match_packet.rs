@@ -25,7 +25,6 @@ pub struct RocketLeagueInGame {
 
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct OverwatchMatchData {
-  pub ft: u8,
   pub scores: Scores,
   pub current_map_index: u8,
   pub curr: MatchMap,
@@ -40,7 +39,6 @@ pub struct ValorantMatchData {
 
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct RocketLeagueMatchData {
-  pub ft: u8,
   pub scores: Scores,
   pub in_game: RocketLeagueInGame,
 }

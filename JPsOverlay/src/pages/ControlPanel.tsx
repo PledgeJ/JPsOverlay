@@ -8,6 +8,9 @@ import { OverlayMode, OverlayPayload } from '../types';
 import { invoke } from '@tauri-apps/api/core';
 import { MenuTab } from '../types/menu_tab';
 import { Casters } from '../components/controlpanel/tabs/caster/Casters';
+import { Setup } from '../components/controlpanel/tabs/setup/Setup';
+import { app } from '@tauri-apps/api';
+import { Match } from '../components/controlpanel/tabs/match/Match';
 
 export default function ControlPanel() {
   const [page, setPage] = useState<MenuTab>("SETUP");
@@ -16,7 +19,7 @@ export default function ControlPanel() {
   if (!appState) return <div>Loading broadcast state...</div>;
 
   const activeGame = appState.active_game;
-  // const activeMatch = activeGame ? appState.match_data[activeGame] : null;
+  const activeMatch = activeGame ? appState.match_data[activeGame] : null;
 
   // const addScore = async () => {
   //   try {
@@ -63,15 +66,19 @@ export default function ControlPanel() {
   const renderMainPage = () => {
     switch (page) {
       case "SETUP":
-        return <></>
+        return <Setup setupData={appState.setup} colourData={appState.colours} />
       case "MATCH":
-        return <></>
+        return <Match matchData={activeMatch}/>
       case "CONTROL":
         return <></>
       case "ROSTERS":
         return <></>
       case "CASTERS":
         return <Casters casterData={appState.casters}/>
+      case "COLOURS":
+        return <></>
+      default:
+        return <Typography>Somehow you've made it here :O</Typography>
     }
   }
 

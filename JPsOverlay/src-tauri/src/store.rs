@@ -26,7 +26,6 @@ impl Default for AppState {
     match_data.insert(
       SupportedGame::Overwatch,
       MatchPayload::Overwatch(OverwatchMatchData {
-        ft: 3,
         scores: Scores {
           team_1: 0,
           team_2: 0,
@@ -46,7 +45,6 @@ impl Default for AppState {
     match_data.insert(
       SupportedGame::RocketLeague,
       MatchPayload::RocketLeague(RocketLeagueMatchData {
-        ft: 4,
         scores: Scores {
           team_1: 0,
           team_2: 0,
@@ -90,6 +88,7 @@ impl Default for AppState {
           roster: vec![],
         },
         title: "Title".into(),
+        ft: 3,
       }),
 
       colours: Some(ColourPayload { 

@@ -18,4 +18,5 @@ pub struct SetupPayload {
   pub team_1: Team,
   pub team_2: Team,
   pub title: String,
+  pub ft: u8,
 }

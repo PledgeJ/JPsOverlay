@@ -13,4 +13,5 @@ export interface SetupPayload {
   team_1: Team;
   team_2: Team;
   title: string;
+  ft: number;
 }

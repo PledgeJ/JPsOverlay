@@ -30,6 +30,8 @@ pub fn run() {
             commands::set_match_data,
             commands::set_overlay_mode,
             commands::set_casters,
+            commands::set_setup,
+            commands::set_colours,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

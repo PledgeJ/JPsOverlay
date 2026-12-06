@@ -3,7 +3,7 @@ import React from 'react';
 import { open } from '@tauri-apps/plugin-dialog';
 import { convertFileSrc } from '@tauri-apps/api/core';
 import { Caster } from '../../../../types';
-import { UserInput } from '../../UserInput';
+import { UserInput } from '../../utilities/UserInput';
 
 import { ImCross } from "react-icons/im";
 
@@ -69,8 +69,8 @@ export function CasterConfig({
 
   return (
     <Box sx={{
-      border: 'solid 1.5px var(--colour-text-main)', borderRadius: 3, position: 'relative',
-      p: 1.5, display: 'flex', flexDirection: 'column', gap: 1.5,
+      border: 'solid 1.5px var(--colour-border-line)', borderRadius: 3, position: 'relative',
+      p: 1.5, display: 'flex', flexDirection: 'column', gap: 1.5, bgcolor: 'var(--colour-card)'
     }}>
       <Box sx={{ display: 'flex', gap: 1.5 }}>
         <Preview imagePath={caster.camera.camera_image_url} url={caster.camera.camera_source_url} />
@@ -93,7 +93,7 @@ export function CasterConfig({
             disabled={!(caster.camera.camera_image_url)}
             onClick={() => imageChange("", i)}
           >
-            Clear IMAGE
+            CLEAR IMAGE
           </Button>
         </Box>
       </Box>

@@ -3,7 +3,7 @@ import React from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { Caster, CasterPayload } from '../../../../types';
 import { Box } from '@mui/material';
-import { AddSection } from '../../AddSection';
+import { AddSection } from '../../utilities/AddSection';
 import { CasterConfig } from './CasterConfig';
 
 interface CasterProps {

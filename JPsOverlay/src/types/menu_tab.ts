@@ -3,4 +3,5 @@ export type MenuTab =
   | 'MATCH'
   | 'CONTROL'
   | 'ROSTERS'
-  | 'CASTERS';
+  | 'CASTERS'
+  | 'COLOURS';
