@@ -39,27 +39,65 @@ export function Setup({
     }
   }
 
+  const updateColours = async (newPayload: ColourPayload) => {
+    if (!newPayload) return;
+
+    try {
+      await invoke('set_colours', { payload: newPayload })
+    } catch (err) {
+      console.error('Failed to update colours: ', err)
+    }
+  }
+
   const changeColour = async (hex: string, team: 1|2, type: 'main' | 'text') => {
     if (!colourData) return;
 
     const teamKey = team === 1 ? 'team_1' : 'team_2'
 
-    try {
-      const newPayload: ColourPayload = {
+    const newPayload: ColourPayload = {
+      ...colourData,
+      main: {
+        ...colourData.main,
+        [teamKey]: {
+          ...colourData.main[teamKey],
+          [type]: hex
+        }
+      }
+    }
+    
+    updateColours(newPayload)
+  }
+
+  const resetTeamColour = async (team: 1|2) => {
+    if (!colourData) return;
+
+    let newPayload: ColourPayload;
+
+    if (team === 1) {
+       newPayload = {
         ...colourData,
         main: {
           ...colourData.main,
-          [teamKey]: {
-            ...colourData.main[teamKey],
-            [type]: hex
+          team_1: {
+            main: '#ec8dce',
+            text: '#e0e0e0'
           }
         }
       }
-
-      await invoke('set_colours', { payload: newPayload })
-    } catch (err) {
-      console.error('Failed to update colours: ', err)
+    } else {
+      newPayload = {
+        ...colourData,
+        main: {
+          ...colourData.main,
+          team_2: {
+            main: '#c21e3f',
+            text: '#e0e0e0'
+          }
+        }
+      }
     }
+    
+    updateColours(newPayload)
   }
 
   if (!setupData || !colourData) 
@@ -77,9 +115,9 @@ export function Setup({
     }}>
       <Format setupData={setupData}/>
       <TeamConfig teamNumber={1} team={setupData.team_1} colours={colourData.main.team_1} 
-        onLogoChange={changeLogo} onNameChange={changeName} onColourChange={changeColour}/>
+        onLogoChange={changeLogo} onNameChange={changeName} onColourChange={changeColour} onColourReset={resetTeamColour}/>
       <TeamConfig teamNumber={2} team={setupData.team_2} colours={colourData.main.team_2} 
-        onLogoChange={changeLogo} onNameChange={changeName} onColourChange={changeColour}/>
+        onLogoChange={changeLogo} onNameChange={changeName} onColourChange={changeColour} onColourReset={resetTeamColour}/>
     </Box>
   )
 }

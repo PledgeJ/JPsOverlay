@@ -2,7 +2,7 @@ import { Box, Button, Typography } from "@mui/material";
 import { Team, TeamColour } from "../../../../types";
 import React from 'react'
 import { UserInput } from "../../utilities/UserInput";
-import { convertFileSrc } from "@tauri-apps/api/core";
+import { convertFileSrc, invoke } from "@tauri-apps/api/core";
 import { open } from '@tauri-apps/plugin-dialog';
 
 interface SetupProps {
@@ -12,6 +12,7 @@ interface SetupProps {
   onNameChange: (name: string, team: 1|2) => void
   onLogoChange: (url: string, team: 1|2) => void
   onColourChange: (hex: string, team: 1|2, type: 'main' | 'text') => void
+  onColourReset: (team: 1|2) => void
 }
 
 export function TeamConfig({
@@ -20,7 +21,8 @@ export function TeamConfig({
   teamNumber,
   onNameChange,
   onLogoChange,
-  onColourChange
+  onColourChange,
+  onColourReset,
 }: SetupProps): React.JSX.Element {
   const browse = async () => {
     const selected = await open({
@@ -113,7 +115,11 @@ export function TeamConfig({
           />
         </Box>
 
-        <Typography>{colours.text}</Typography>
+        <Typography sx={{mr: 4}}>{colours.text}</Typography>
+        
+        <Button size="small" variant="scene" onClick={() => onColourReset(teamNumber)}>
+          RESET COLOURS
+        </Button>
       </Box>
 
     </Box>
