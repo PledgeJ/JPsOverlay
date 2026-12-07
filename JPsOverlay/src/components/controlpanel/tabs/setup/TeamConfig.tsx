@@ -52,7 +52,7 @@ export function TeamConfig({
             width: '20%', flexShrink: 0, aspectRatio: '1/1',
             borderRadius: '7px', overflowX: 'hidden', height: '100%',
             border: `${team.logo ? 'solid' : 'dashed'} 1px var(--colour-text-main)`,
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            display: 'flex', alignItems: 'center', justifyContent: 'center', mr: 1
           }}
         >
           {team.logo ? (
@@ -66,13 +66,14 @@ export function TeamConfig({
           )}
         </Box>
         
-        <Button size="small" variant="scene" onClick={browse}>
+        <Button size="small" variant="scene" onClick={browse} sx={{flex: 'none', minWidth: 0, width: 90}}>
           BROWSE
         </Button>
         <Button
           size="small" variant="scene" color={team.logo ? 'live' : undefined}
           disabled={!(team.logo)}
           onClick={() => onLogoChange("", teamNumber)}
+          sx={{flex: 'none', minWidth: 0, width: 90}}
         >
           CLEAR
         </Button>
