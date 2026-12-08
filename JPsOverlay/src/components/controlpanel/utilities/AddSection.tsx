@@ -16,10 +16,10 @@ export function AddSection({
       onClick={onClick}
       sx={{ 
         width: '100%', height: height, border: 'dashed 1.5px var(--colour-text-mute)', borderRadius: 3,
-        display: 'flex', justifyContent: 'center', alignItems: 'center',
+        display: 'flex', justifyContent: 'center', alignItems: 'center', cursor: 'pointer'
       }}
     >
-      <Typography sx={{fontSize: 100, color: 'var(--colour-text-mute)', opacity: 0.65}}>+</Typography>
+      <Typography sx={{fontSize: 100, color: 'var(--colour-text-mute)', cursor: 'pointer', opacity: 0.65}}>+</Typography>
     </Box>
   )
 }
