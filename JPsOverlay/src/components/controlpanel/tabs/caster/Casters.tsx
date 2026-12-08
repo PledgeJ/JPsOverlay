@@ -28,12 +28,12 @@ export function Casters({
     }
   }
 
-  const changeName = async (name: string, index: number) => {
+  const changeCasterName = async (value: string, index: number, type:'name'|'handle') => {
     if (!casterData) return;
 
     const updatedCasters = casterData.casters.map((c, i) => {
       if (i == index) {
-        return { ...c, name: name }
+        return { ...c, [type]: value }
       }
       return c
     })
@@ -41,38 +41,14 @@ export function Casters({
     updateCaster(updatedCasters)
   }
 
-  const changeHandle = async (handle: string, index: number) => {
+  const changeCasterSource = async (value: string, index: number, type:'url'|'img') => {
     if (!casterData) return;
+
+    const field: string = type == 'url' ? 'camera_source_url' : 'camera_image_url'
 
     const updatedCasters = casterData.casters.map((c, i) => {
       if (i == index) {
-        return { ...c, handle: handle }
-      }
-      return c
-    })
-
-    updateCaster(updatedCasters)
-  }
-
-  const changeUrl = async (url: string, index: number) => {
-    if (!casterData) return;
-
-    const updatedCasters = casterData.casters.map((c, i) => {
-      if (i == index) {
-        return { ...c, camera: {...c.camera, camera_source_url: url} }
-      }
-      return c
-    })
-
-    updateCaster(updatedCasters)
-  }
-
-  const changeImg = async (img: string, index: number) => {
-    if (!casterData) return;
-
-    const updatedCasters = casterData.casters.map((c, i) => {
-      if (i == index) {
-        return { ...c, camera: {...c.camera, camera_image_url: img} }
+        return { ...c, camera: {...c.camera, [field]: value} }
       }
       return c
     })
@@ -106,13 +82,15 @@ export function Casters({
         <Box key={index} sx={{width: '100%', height: '100%' }}>
           <CasterConfig 
             caster={caster} i={index} 
-            nameChange={changeName} handleChange={changeHandle}
-            urlChange={changeUrl} imageChange={changeImg}
+            nameChange={(n, i) => changeCasterName(n, i, 'name')} 
+            handleChange={(h, i) => changeCasterName(h, i, 'handle')}
+            urlChange={(u, i) => changeCasterSource(u, i, 'url')} 
+            imageChange={(p, i) => changeCasterSource(p, i, 'img')}
             onRemove={handleRemove}
           />
         </Box>
       ))}
-      {casterData.casters.length !== 6 && <AddSection onClick={handleAdd}/>}
+      {casterData.casters.length !== 6 && <AddSection onClick={handleAdd} height={'212px'}/>}
     </Box>
   )
 }

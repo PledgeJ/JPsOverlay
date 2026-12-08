@@ -9,8 +9,8 @@ import { invoke } from '@tauri-apps/api/core';
 import { MenuTab } from '../types/menu_tab';
 import { Casters } from '../components/controlpanel/tabs/caster/Casters';
 import { Setup } from '../components/controlpanel/tabs/setup/Setup';
-import { app } from '@tauri-apps/api';
 import { Match } from '../components/controlpanel/tabs/match/Match';
+import { Rosters } from '../components/controlpanel/tabs/roster/Rosters';
 
 export default function ControlPanel() {
   const [page, setPage] = useState<MenuTab>("SETUP");
@@ -72,7 +72,7 @@ export default function ControlPanel() {
       case "CONTROL":
         return <></>
       case "ROSTERS":
-        return <></>
+        return <Rosters setupData={appState.setup} currentGame={appState.active_game}/>
       case "CASTERS":
         return <Casters casterData={appState.casters}/>
       case "COLOURS":

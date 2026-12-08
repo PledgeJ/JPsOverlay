@@ -3,17 +3,19 @@ import React from 'react';
 
 interface AddProps {
   onClick: () => void;
+  height: number | string;
 }
 
 export function AddSection({
   onClick,
+  height,
 }: AddProps): React.JSX.Element {
   return (
     <Box 
       component="a"
       onClick={onClick}
       sx={{ 
-        width: '100%', height: '100%', border: 'dashed 1.5px var(--colour-text-mute)', borderRadius: 3,
+        width: '100%', height: height, border: 'dashed 1.5px var(--colour-text-mute)', borderRadius: 3,
         display: 'flex', justifyContent: 'center', alignItems: 'center',
       }}
     >

@@ -4,13 +4,20 @@ use serde::{Deserialize, Serialize};
 pub struct RosterPlayer {
   pub name: String,
   pub hero: String,
+  pub role: String
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone, Default)]
+pub struct Roster {
+  pub active: Vec<RosterPlayer>,
+  pub subs: Vec<String>
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 pub struct Team {
   pub name: String,
   pub logo: Option<String>,
-  pub roster: Vec<RosterPlayer>
+  pub roster: Roster
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone)]

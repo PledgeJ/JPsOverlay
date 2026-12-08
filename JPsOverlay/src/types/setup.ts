@@ -1,12 +1,18 @@
 export interface RosterPlayer {
   name: string;
   hero: string;
+  role: string;
+}
+
+export interface Roster {
+  active: RosterPlayer[],
+  subs: string[]
 }
 
 export interface Team {
   name: string;
   logo: string | null;
-  roster: RosterPlayer[];
+  roster: Roster;
 }
 
 export interface SetupPayload {
