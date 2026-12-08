@@ -9,7 +9,8 @@ pub enum OverlayMode {
   CasterCamera,
   Bans,
   MapPool,
-  Roster,
+  Roster1,
+  Roster2,
   Winner,
   Player,
 }

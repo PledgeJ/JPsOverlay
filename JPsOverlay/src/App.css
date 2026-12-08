@@ -17,6 +17,8 @@ html, body, #root {
 
   scrollbar-width: none;
   -ms-overflow-style: none;
+
+  Overflow-x: hidden;
 }
 
 html::-webkit-scrollbar,

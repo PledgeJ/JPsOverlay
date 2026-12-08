@@ -5,7 +5,8 @@ export type OverlayMode =
   | 'caster_camera'
   | 'bans'
   | 'map_pool'
-  | 'roster'
+  | 'roster1'
+  | 'roster2'
   | 'winner'
   | 'player' // Not in scene list
 
