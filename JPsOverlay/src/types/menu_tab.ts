@@ -2,6 +2,8 @@ export type MenuTab =
   | 'SETUP'
   | 'MATCH'
   | 'CONTROL'
-  | 'ROSTERS'
+  | 'ROSTER1'
+  | 'ROSTER2'
   | 'CASTERS'
-  | 'COLOURS';
+  | 'COLOURS'
+  | 'SCENES';

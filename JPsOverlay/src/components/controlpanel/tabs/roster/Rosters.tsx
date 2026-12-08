@@ -8,10 +8,11 @@ import { RosterPage } from './RosterPage';
 interface RosterProps {
   setupData: SetupPayload | null
   currentGame: SupportedGame | null
+  team: 1|2
 }
 
 export function Rosters({
-  setupData, currentGame
+  setupData, currentGame, team
 }: RosterProps): React.JSX.Element {
   if (!setupData || !currentGame) 
   {
@@ -39,7 +40,7 @@ export function Rosters({
     <Box sx={{ 
       display: 'grid', width: '100%',
     }}>
-      <RosterPage roster={setupData.team_1.roster} onRosterUpdate={(e) => updateRoster(e, 1)} currentGame={currentGame}/>
+      <RosterPage roster={team === 1 ? setupData.team_1.roster : setupData.team_2.roster} onRosterUpdate={(e) => updateRoster(e, team)} currentGame={currentGame}/>
     </Box>
   )
 }

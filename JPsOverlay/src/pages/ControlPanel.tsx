@@ -71,8 +71,10 @@ export default function ControlPanel() {
         return <Match matchData={activeMatch}/>
       case "CONTROL":
         return <></>
-      case "ROSTERS":
-        return <Rosters setupData={appState.setup} currentGame={appState.active_game}/>
+      case "ROSTER1":
+        return <Rosters setupData={appState.setup} currentGame={appState.active_game} team={1}/>
+      case "ROSTER2":
+        return <Rosters setupData={appState.setup} currentGame={appState.active_game} team={2}/>
       case "CASTERS":
         return <Casters casterData={appState.casters}/>
       case "COLOURS":
