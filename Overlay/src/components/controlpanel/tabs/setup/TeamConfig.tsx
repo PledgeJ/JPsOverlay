@@ -2,7 +2,7 @@ import { Box, Button, Typography } from "@mui/material";
 import { Team, TeamColour } from "../../../../types";
 import React from 'react'
 import { UserInput } from "../../utilities/UserInput";
-import { convertFileSrc, invoke } from "@tauri-apps/api/core";
+import { convertFileSrc } from "@tauri-apps/api/core";
 import { open } from '@tauri-apps/plugin-dialog';
 
 interface SetupProps {

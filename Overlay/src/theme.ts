@@ -51,6 +51,14 @@ export const theme = createTheme({
             '&:hover': { backgroundColor: '#d44444' },
           },
         },
+        {
+          props: { variant: 'scene', color: 'active' },
+          style: { 
+            backgroundColor: '#2850ca', 
+            borderColor: '#2850ca',
+            '&:hover': { backgroundColor: '#335acf' },
+          },
+        },
 
         {
           props: { variant: 'nav' },
@@ -108,6 +116,20 @@ export const theme = createTheme({
     MuiSelect: {
       styleOverrides: {
         icon: { color: 'var(--colour-text-main)' },
+      },
+    },
+
+    MuiCheckbox: {
+      styleOverrides: {
+        root: {
+          color: 'var(--colour-text-main)',
+          '&.Mui-checked': {
+            color: 'var(--colour-text-main)',
+          },
+          '&.Mui-disabled': {
+            color: 'rgba(255, 255, 255, 0.4)',
+          },
+        },
       },
     },
 

@@ -22,12 +22,13 @@ export function Sidebar({
   return (
     <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-between', m: 0.7}}>
       <Box sx={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1.5 }}>
-        <Button variant='nav' color={page =="SETUP" ? 'active' : undefined} onClick={() => handleSetPage("SETUP")}>Setup</Button>
-        <Button variant='nav' color={page == "MATCH" ? 'active' : undefined} onClick={() => handleSetPage("MATCH")}>Match</Button>
+        <Button variant='nav' color={page == "SETUP"   ? 'active' : undefined} onClick={() => handleSetPage("SETUP")}  >Setup</Button>
+        <Button variant='nav' color={page == "MATCH"   ? 'active' : undefined} onClick={() => handleSetPage("MATCH")}  >Match</Button>
         <Button variant='nav' color={page == "CONTROL" ? 'active' : undefined} onClick={() => handleSetPage("CONTROL")}>Control</Button>
         <Button variant='nav' color={page == "ROSTER1" ? 'active' : undefined} onClick={() => handleSetPage("ROSTER1")}>Roster 1</Button>
         <Button variant='nav' color={page == "ROSTER2" ? 'active' : undefined} onClick={() => handleSetPage("ROSTER2")}>Roster 2</Button>
         <Button variant='nav' color={page == "CASTERS" ? 'active' : undefined} onClick={() => handleSetPage("CASTERS")}>Casters</Button>
+        <Button variant='nav' color={page == "COLOURS" ? 'active' : undefined} onClick={() => handleSetPage("COLOURS")}>Colours</Button>
       </Box>
 
       <Box 

@@ -1,5 +1,5 @@
 import { Box } from "@mui/material";
-import { MatchPayload, SetupPayload } from "../../../../types";
+import { MatchPayload } from "../../../../types";
 import React from 'react'
 
 

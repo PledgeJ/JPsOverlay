@@ -10,7 +10,7 @@ pub struct RosterPlayer {
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]
 pub struct Roster {
   pub active: Vec<RosterPlayer>,
-  pub subs: Vec<String>
+  pub subs: String
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone, Default)]

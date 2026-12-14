@@ -9,6 +9,7 @@ import { theme } from './theme'
 
 import "./App.css";
 import "./colours.css"
+import Data from './pages/Data';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
@@ -20,6 +21,9 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
           
           {/* Overlay opened by OBS */}
           <Route path="/overlay" element={<Overlay />} />
+
+          {/* Data */}
+          <Route path="/data" element={<Data />} />
         </Routes>
       </BrowserRouter>
     </ThemeProvider>

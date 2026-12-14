@@ -6,7 +6,7 @@ export interface RosterPlayer {
 
 export interface Roster {
   active: RosterPlayer[],
-  subs: string[]
+  subs: string
 }
 
 export interface Team {

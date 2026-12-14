@@ -110,7 +110,7 @@ export function Setup({
   return (
     <Box 
     sx={{
-      display: 'grid', height: '35%', m: 3,
+      display: 'grid', height: '35%', m: 2,
       gridTemplateColumns: 'repeat(2, 1fr)', gap: 3, 
     }}>
       <Format setupData={setupData}/>

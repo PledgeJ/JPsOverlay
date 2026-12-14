@@ -4,7 +4,7 @@ use serde::Serialize;
 use tokio::sync::RwLock;
 
 use crate::types::{
-  BackgroundColour, CasterPayload, ColourPayload, ListenIn, MatchMap, MatchPayload, Modifier, OverlayMode, OverlayPayload, OverwatchMatchData, PopUp, RocketLeagueInGame, RocketLeagueMatchData, Roster, Scores, SetupPayload, SupportedGame, Team, TeamColour, TeamColours, ValorantMatchData,
+  BackgroundColour, CasterPayload, ColourPayload, ListenIn, MatchMap, MatchPayload, Modifier, OverlayMode, OverlayPayload, OverwatchMatchData, PopUp, RocketLeagueInGame, RocketLeagueMatchData, Roster, Scores, SetupPayload, SinglePlayer, SupportedGame, Team, TeamColour, TeamColours,
 };
 
 #[derive(Debug, Clone, Serialize)]
@@ -72,7 +72,13 @@ impl Default for AppState {
         },
         pop_up: PopUp {
           show: false,
-          message: None,
+          message: "".into(),
+        },
+        player: SinglePlayer {
+          name: "".into(),
+          hero: "".into(),
+          role: "".into(),
+          mvp: false,
         }
       }),
 
@@ -82,7 +88,7 @@ impl Default for AppState {
           logo: None,
           roster: Roster {
             active: vec![],
-            subs: vec![]
+            subs: "".into()
           },
         },
         team_2: Team {
@@ -90,7 +96,7 @@ impl Default for AppState {
           logo: None,
           roster: Roster {
             active: vec![],
-            subs: vec![]
+            subs: "".into()
           },
         },
         title: "Title".into(),

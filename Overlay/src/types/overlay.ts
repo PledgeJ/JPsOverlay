@@ -10,6 +10,13 @@ export type OverlayMode =
   | 'winner'
   | 'player' // Not in scene list
 
+export interface SinglePlayer {
+  name: string;
+  hero: string;
+  role: string;
+  mvp: boolean;
+}
+
 export interface ListenIn {
   team_1: boolean;
   team_2: boolean;
@@ -23,11 +30,12 @@ export interface Modifier {
 
 export interface PopUp {
   show: boolean;
-  message: string | null;
+  message: string;
 }
 
 export interface OverlayPayload {
   mode: OverlayMode;
   modifier: Modifier;
   pop_up: PopUp;
+  player: SinglePlayer;
 }

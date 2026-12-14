@@ -16,6 +16,14 @@ pub enum OverlayMode {
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone)]
+pub struct SinglePlayer {
+  pub name: String,
+  pub hero: String,
+  pub role: String,
+  pub mvp: bool,
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct ListenIn {
   pub team_1: bool,
   pub team_2: bool,
@@ -31,7 +39,7 @@ pub struct Modifier {
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct PopUp {
   pub show: bool,
-  pub message: Option<String>,
+  pub message: String,
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone)]
@@ -39,4 +47,5 @@ pub struct OverlayPayload {
   pub mode: OverlayMode,
   pub modifier: Modifier,
   pub pop_up: PopUp,
+  pub player: SinglePlayer,
 }

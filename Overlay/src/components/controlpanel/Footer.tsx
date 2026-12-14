@@ -2,8 +2,6 @@ import { Box, Button, Typography } from '@mui/material';
 import React from 'react';
 import { OverlayMode, OverlayPayload, SupportedGame } from '../../types';
 
-import { invoke } from '@tauri-apps/api/core';
-
 interface FooterProps {
   overlayPayload: OverlayPayload | null;
   active_game: SupportedGame | null;
@@ -41,7 +39,7 @@ export function Footer({
 
   return (
     <Box sx={{ height: '100%', display: 'flex', alignItems: 'center', ml: 3, gap: 1 }}>
-      <Typography sx={{ fontSize: 12, color: 'var(--colour-text-mute)', mr: 2 }}>FAST SCENES</Typography>
+      <Typography sx={{ fontSize: 12, color: 'var(--colour-text-mute)', mr: 2 }}>QA SCENES</Typography>
 
       <Button 
         variant="scene" color={ mode=='starting_soon' ? 'live' : undefined } 

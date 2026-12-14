@@ -53,7 +53,7 @@ export function Header({
               onChange={(e) => handleSwapGame(e.target.value as SupportedGame)}
             >
               <MenuItem value={"OVERWATCH"}>Overwatch</MenuItem>
-              <MenuItem value={"ROCKET_LEAGUE"}>Rocket League</MenuItem>
+              {/* <MenuItem value={"ROCKET_LEAGUE"}>Rocket League</MenuItem> */}
             </Select>
           </FormControl>
         </Box>

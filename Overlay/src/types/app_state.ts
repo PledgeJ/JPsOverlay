@@ -5,10 +5,10 @@ import { OverlayPayload } from "./overlay";
 import { SetupPayload } from "./setup";
 
 export interface AppState {
-  active_game: SupportedGame | null;
-  overlay_mode: OverlayPayload | null;
-  setup: SetupPayload | null;
-  colours: ColourPayload | null;
-  casters: CasterPayload | null;
+  active_game: SupportedGame;
+  overlay_mode: OverlayPayload;
+  setup: SetupPayload;
+  colours: ColourPayload;
+  casters: CasterPayload;
   match_data: Record<SupportedGame, any>;
 }

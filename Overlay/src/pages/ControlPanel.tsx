@@ -11,6 +11,7 @@ import { Casters } from '../components/controlpanel/tabs/caster/Casters';
 import { Setup } from '../components/controlpanel/tabs/setup/Setup';
 import { Match } from '../components/controlpanel/tabs/match/Match';
 import { Rosters } from '../components/controlpanel/tabs/roster/Rosters';
+import { Control } from '../components/controlpanel/tabs/control/Control';
 
 export default function ControlPanel() {
   const [page, setPage] = useState<MenuTab>("SETUP");
@@ -53,7 +54,7 @@ export default function ControlPanel() {
     }
   };
 
-  if (!appState) {
+  if (!appState || !activeGame || !appState.setup) {
     return (
       <Box sx={{
         width: '100vw', height: '100vh', display: 'flex', justifyContent: 'center', alignItems: 'center'
@@ -66,11 +67,16 @@ export default function ControlPanel() {
   const renderMainPage = () => {
     switch (page) {
       case "SETUP":
-        return <Setup setupData={appState.setup} colourData={appState.colours} />
+        return <Setup setupData={appState.setup} colourData={appState.colours}/>
       case "MATCH":
         return <Match matchData={activeMatch}/>
       case "CONTROL":
-        return <></>
+        return <Control 
+                overlayData={appState.overlay_mode} 
+                handleSwapScene={handleSwapScene} 
+                currentGame={activeGame}
+                players={[...appState.setup.team_1.roster.active, ...appState.setup.team_2.roster.active]}
+              />
       case "ROSTER1":
         return <Rosters setupData={appState.setup} currentGame={appState.active_game} team={1}/>
       case "ROSTER2":

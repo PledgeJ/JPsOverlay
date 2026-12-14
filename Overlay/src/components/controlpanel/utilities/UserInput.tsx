@@ -9,7 +9,7 @@ export interface InputProps {
   onChange: (value: string) => void;
   maxLength?: number;
   disabled?: boolean;
-  width?: number
+  width?: number | string;
 }
 
 export const UserInput: React.FC<InputProps> = ({

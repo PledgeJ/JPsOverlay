@@ -2,7 +2,7 @@ import React from 'react';
 
 import { invoke } from '@tauri-apps/api/core';
 import { Caster, CasterPayload } from '../../../../types';
-import { Box } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import { AddSection } from '../../utilities/AddSection';
 import { CasterConfig } from './CasterConfig';
 
@@ -74,23 +74,29 @@ export function Casters({
   };
 
   return (
-    <Box sx={{ 
-      display: 'grid', m: 2,
-      gridTemplateColumns: 'repeat(2, 1fr)', gridTemplateRows: 'repeat(3, 214px)', gap: 3, 
-    }}>
-      {casterData.casters.map((caster, index) => (
-        <Box key={index} sx={{width: '100%', height: '100%' }}>
-          <CasterConfig 
-            caster={caster} i={index} 
-            nameChange={(n, i) => changeCasterName(n, i, 'name')} 
-            handleChange={(h, i) => changeCasterName(h, i, 'handle')}
-            urlChange={(u, i) => changeCasterSource(u, i, 'url')} 
-            imageChange={(p, i) => changeCasterSource(p, i, 'img')}
-            onRemove={handleRemove}
-          />
-        </Box>
-      ))}
-      {casterData.casters.length !== 6 && <AddSection onClick={handleAdd} height={'212px'}/>}
+    <Box>
+      <Typography sx={{
+        color: 'var(--colour-text-mute)', m: 2
+      }}>CASTERS</Typography>
+
+      <Box sx={{ 
+        display: 'grid', m: 2,
+        gridTemplateColumns: 'repeat(2, 1fr)', gridTemplateRows: 'repeat(3, 214px)', gap: 3, 
+      }}>
+        {casterData.casters.map((caster, index) => (
+          <Box key={index} sx={{width: '100%', height: '100%' }}>
+            <CasterConfig 
+              caster={caster} i={index} 
+              nameChange={(n, i) => changeCasterName(n, i, 'name')} 
+              handleChange={(h, i) => changeCasterName(h, i, 'handle')}
+              urlChange={(u, i) => changeCasterSource(u, i, 'url')} 
+              imageChange={(p, i) => changeCasterSource(p, i, 'img')}
+              onRemove={handleRemove}
+            />
+          </Box>
+        ))}
+        {casterData.casters.length !== 6 && <AddSection onClick={handleAdd} height={'212px'}/>}
+      </Box>
     </Box>
   )
 }

@@ -1,8 +1,6 @@
-import { Box, Button, FormControl, IconButton, MenuItem, Select, Typography } from '@mui/material';
+import { Box, IconButton, Typography } from '@mui/material';
 import React from 'react';
-import { open } from '@tauri-apps/plugin-dialog';
-import { convertFileSrc } from '@tauri-apps/api/core';
-import { Caster, RosterPlayer, SupportedGame } from '../../../../types';
+import { RosterPlayer, SupportedGame } from '../../../../types';
 import { UserInput } from '../../utilities/UserInput';
 
 import { ImCross } from "react-icons/im";
@@ -15,12 +13,13 @@ interface Props {
   heroChange: (hero: string, index: number) => void
   roleChange: (role: string, index: number) => void
   currentGame: SupportedGame
-  onRemove: (index: number) => void
+  onRemove?: (index: number) => void
+  removeBorder?: boolean
 }
 
-function Preview({ path, game }: { path?: string | null, game: SupportedGame }) {
+function Preview({ path }: { path?: string | null }) {
   // let formattedPath = `/${game}/heroPortrait/${path}.webp`
-  console.log(path)
+  // console.log(path)
   return (
     <Box
       sx={{
@@ -55,26 +54,25 @@ export function PlayerConfig({
   player, 
   nameChange, heroChange, 
   roleChange,
-  i, onRemove, currentGame
+  i, onRemove, currentGame,
+  removeBorder
 }: Props): React.JSX.Element {
   return (
     <Box sx={{
-      border: 'solid 1.5px var(--colour-border-line)', borderRadius: 3, position: 'relative',
-      p: 1.5, display: 'flex', flexDirection: 'column', gap: 1.5, bgcolor: 'var(--colour-card)', height: '188px'
+      border: removeBorder ? 'none' : 'solid 1.5px var(--colour-border-line)', borderRadius: 3, position: 'relative',
+      p: 1.5, display: 'flex', flexDirection: 'column', gap: 1.5, bgcolor: 'var(--colour-card)', height: '188px', pb: removeBorder ? 0 : undefined
     }}>
       <Box sx={{ display: 'flex', gap: 1.5 }}>
-        <Preview path={player.hero} game={currentGame}/>
+        <Preview path={player.hero} />
 
         <Box sx={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 1 }}>
-          <UserInput label="Name" value={player.name} onChange={(value) => nameChange(value, i)} width={270}/>
-          <UserInput label="Role" value={player.role} onChange={(value) => roleChange(value, i)} width={270}/>
-          <Box sx={{ minWidth: 156}}>
-            <HeroSelect hero={player.hero} onChange={(value) => heroChange(value, i)} game={currentGame}/>
-          </Box>
+          <UserInput label="Name" value={player.name} onChange={(value) => nameChange(value, i)} width={'100%'}/>
+          <UserInput label="Role" value={player.role} onChange={(value) => roleChange(value, i)} width={'100%'}/>
+          <HeroSelect hero={player.hero} onChange={(value) => heroChange(value, i)} game={currentGame}/>
         </Box>
       </Box>
 
-      <IconButton
+      {onRemove != null && <IconButton
         aria-label="Remove caster"
         onClick={() => onRemove(i)}
         size="small"
@@ -88,7 +86,7 @@ export function PlayerConfig({
         }}
       >
         <ImCross/>
-      </IconButton>
+      </IconButton>}
 
     </Box>
   );
