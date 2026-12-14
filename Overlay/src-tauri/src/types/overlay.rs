@@ -21,6 +21,7 @@ pub struct SinglePlayer {
   pub hero: String,
   pub role: String,
   pub mvp: bool,
+  pub team: u8,
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone)]

@@ -1,5 +1,5 @@
 import { Box, Typography } from "@mui/material";
-import { OverlayMode, OverlayPayload, RosterPlayer, SupportedGame } from "../../../../types";
+import { OverlayMode, OverlayPayload, RosterPlayer, SupportedGame, TeamColours } from "../../../../types";
 import React from 'react'
 import { ScenePanel } from "./ScenePanel";
 import { InGameControlPanel } from "./InGameControlPanel";
@@ -13,10 +13,11 @@ interface SetupProps {
   handleSwapScene: (newMode: OverlayMode) => void;
   currentGame: SupportedGame
   players: RosterPlayer[]
+  teamColours: TeamColours
 }
 
 export function Control({
-  overlayData, handleSwapScene, currentGame, players
+  overlayData, handleSwapScene, currentGame, players, teamColours
 }: SetupProps): React.JSX.Element {
   
   if (!overlayData) {
@@ -64,7 +65,7 @@ export function Control({
     updateOverlayPacket(newPayload)
   }
 
-  const changePlayer = async (value: string | boolean, type: 'name'|'role'|'hero'|'mvp') => {
+  const changePlayer = async (value: string | boolean | number, type: 'name'|'role'|'hero'|'mvp'|'team') => {
     if (!overlayData) return;
 
     const newPayload: OverlayPayload = {
@@ -112,6 +113,8 @@ export function Control({
             changePlayer={changePlayer}
             players={players}
             handleSwapScene={handleSwapScene}
+            team1Colour={teamColours.team_1.main}
+            team2Colour={teamColours.team_2.main}
           />
         </Box>
 

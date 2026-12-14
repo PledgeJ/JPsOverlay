@@ -15,6 +15,7 @@ export interface SinglePlayer {
   hero: string;
   role: string;
   mvp: boolean;
+  team: 0|1|2;
 }
 
 export interface ListenIn {

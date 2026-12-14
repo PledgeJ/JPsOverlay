@@ -79,6 +79,7 @@ impl Default for AppState {
           hero: "".into(),
           role: "".into(),
           mvp: false,
+          team: 0,
         }
       }),
 

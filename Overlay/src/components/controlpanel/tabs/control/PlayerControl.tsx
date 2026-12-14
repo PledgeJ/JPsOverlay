@@ -1,20 +1,25 @@
-import { Autocomplete, Box, Button, Checkbox, FormControl, Select, TextField, Typography } from "@mui/material";
-import { OverlayMode, OverlayPayload, Roster, RosterPlayer, SupportedGame } from "../../../../types";
-import React, { useState } from 'react'
+import { Box, Button, Checkbox, Typography } from "@mui/material";
+import { OverlayMode, OverlayPayload, RosterPlayer, SupportedGame } from "../../../../types"; 
 import { PlayerConfig } from "../roster/PlayerConfig";
 
 
 interface SetupProps {
   currentGame: SupportedGame
   overlayData: OverlayPayload
-  changePlayer: (value: string | boolean, type: 'name'|'role'|'hero'|'mvp') => void
+  changePlayer: (value: string | boolean | number, type: 'name'|'role'|'hero'|'mvp'|'team') => void
   players: RosterPlayer[]
   handleSwapScene: (newMode: OverlayMode) => void;
+  team1Colour: string
+  team2Colour: string
 }
 
 export function PlayerControl({
-  currentGame, overlayData, changePlayer, players, handleSwapScene
+  currentGame, overlayData, changePlayer, players, handleSwapScene, team1Colour, team2Colour
 }: SetupProps): React.JSX.Element {
+  const handleTeamChange = (value: number) => (e: React.ChangeEvent<HTMLInputElement>) => {
+    changePlayer(e.target.checked ? value : 0, 'team')
+  }
+
   return (
     <Box sx={{ 
       bgcolor: 'var(--colour-card)', borderRadius: 3, border: '1px solid var(--colour-border-line)',
@@ -29,8 +34,18 @@ export function PlayerControl({
 
       <Box sx={{display: 'flex', alignItems: 'center', ml: 1, mr: 2, my: 1.5, justifyContent: 'space-between'}}>
         <Box sx={{display: 'flex', alignItems: 'center'}}>
-          <Checkbox value={overlayData.player.mvp} onChange={(_, checked) => changePlayer(checked, 'mvp')}/>
+          <Checkbox checked={overlayData.player.mvp} onChange={(_, checked) => changePlayer(checked, 'mvp')}/>
           <Typography>MVP</Typography>
+        </Box>
+
+        <Box sx={{display: 'flex', alignItems: 'center'}}>
+          <Checkbox checked={overlayData.player.team === 1} onChange={handleTeamChange(1)}/>
+          <Typography sx={{ color: team1Colour }}>Team 1</Typography>
+        </Box>
+
+        <Box sx={{display: 'flex', alignItems: 'center'}}>
+          <Checkbox checked={overlayData.player.team === 2} onChange={handleTeamChange(2)}/>
+          <Typography sx={{ color: team2Colour }}>Team 2</Typography>
         </Box>
 
         {/* <FormControl fullWidth>
@@ -50,7 +65,7 @@ export function PlayerControl({
           <Button 
             variant="scene" color={ overlayData.mode=='player' ? 'live' : undefined } 
             onClick={() => handleSwapScene("player")}
-          > SHOW PLAYER SCREEN </Button>
+          > SHOW</Button>
         </Box>
       </Box>
     </Box>

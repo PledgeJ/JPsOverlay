@@ -65,6 +65,8 @@ export default function ControlPanel() {
   }
 
   const renderMainPage = () => {
+    if (!appState || !appState.colours || !appState.setup) return;
+
     switch (page) {
       case "SETUP":
         return <Setup setupData={appState.setup} colourData={appState.colours}/>
@@ -76,6 +78,7 @@ export default function ControlPanel() {
                 handleSwapScene={handleSwapScene} 
                 currentGame={activeGame}
                 players={[...appState.setup.team_1.roster.active, ...appState.setup.team_2.roster.active]}
+                teamColours={appState.colours.main}
               />
       case "ROSTER1":
         return <Rosters setupData={appState.setup} currentGame={appState.active_game} team={1}/>
