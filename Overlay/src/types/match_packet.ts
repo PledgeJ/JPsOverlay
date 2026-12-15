@@ -38,4 +38,8 @@ export type MatchPayload =
   | ({ game: 'overwatch' } & OverwatchMatchData)
   | ({ game: 'valorant' } & ValorantMatchData)
   | ({ game: 'rocket_league' } & RocketLeagueMatchData);
+
+export type MatchData =
+  | OverwatchMatchData
+  | RocketLeagueMatchData
   

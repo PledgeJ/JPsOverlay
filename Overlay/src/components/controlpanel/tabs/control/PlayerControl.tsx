@@ -65,7 +65,8 @@ export function PlayerControl({
           <Button 
             variant="scene" color={ overlayData.mode=='player' ? 'live' : undefined } 
             onClick={() => handleSwapScene("player")}
-          > SHOW</Button>
+            sx={{width: 100}}
+          > {overlayData.mode === 'player' ? 'SHOWING ': 'SHOW'} </Button>
         </Box>
       </Box>
     </Box>

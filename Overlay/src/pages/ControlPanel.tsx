@@ -65,13 +65,21 @@ export default function ControlPanel() {
   }
 
   const renderMainPage = () => {
-    if (!appState || !appState.colours || !appState.setup) return;
+    if (!appState || !appState.colours || !appState.setup || !appState.overlay_mode) return;
 
     switch (page) {
       case "SETUP":
         return <Setup setupData={appState.setup} colourData={appState.colours}/>
+
       case "MATCH":
-        return <Match matchData={activeMatch}/>
+        return <Match 
+                game={activeGame} 
+                matchData={activeMatch}
+                setupData={appState.setup}
+                colourData={appState.colours}
+                overlayData={appState.overlay_mode}
+              />
+
       case "CONTROL":
         return <Control 
                 overlayData={appState.overlay_mode} 
@@ -80,6 +88,7 @@ export default function ControlPanel() {
                 players={[...appState.setup.team_1.roster.active, ...appState.setup.team_2.roster.active]}
                 teamColours={appState.colours.main}
               />
+
       case "ROSTER1":
         return <Rosters setupData={appState.setup} currentGame={appState.active_game} team={1}/>
       case "ROSTER2":
@@ -88,6 +97,7 @@ export default function ControlPanel() {
         return <Casters casterData={appState.casters}/>
       case "COLOURS":
         return <></>
+        
       default:
         return <Typography>Somehow you've made it here :O</Typography>
     }

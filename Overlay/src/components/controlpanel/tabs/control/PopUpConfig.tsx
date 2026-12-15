@@ -28,7 +28,7 @@ export function PopUpConfig({
         <Button 
           variant="scene" color={ popup.show ? 'active' : undefined } 
           onClick={() =>  handleSetPopUp(popup.message, !popup.show)}
-        > Show </Button>
+        > {popup.show ? 'Hide' : 'Show'} </Button>
       </Box>
 
     </Box>
