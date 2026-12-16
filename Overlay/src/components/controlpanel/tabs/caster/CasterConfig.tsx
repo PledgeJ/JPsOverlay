@@ -1,7 +1,7 @@
 import { Box, Button, IconButton, Typography } from '@mui/material';
 import React from 'react';
 import { open } from '@tauri-apps/plugin-dialog';
-import { convertFileSrc } from '@tauri-apps/api/core';
+import { invoke } from '@tauri-apps/api/core';
 import { Caster } from '../../../../types';
 import { UserInput } from '../../utilities/UserInput';
 
@@ -18,24 +18,21 @@ interface Props {
 }
 
 function Preview({ imagePath, url }: { imagePath?: string | null, url: string }) {
-  let convertedImagePath = ""
-  if (imagePath) {
-    const rawPath = imagePath
-    convertedImagePath = convertFileSrc(rawPath)
-  }
+  // Images are served by the local server as http URLs. Ignore old C:\ paths saved before that change.
+  const image = imagePath && imagePath.startsWith('http') ? imagePath : ''
 
   return (
     <Box
       sx={{
         width: '48%', flexShrink: 0, aspectRatio: '16/9',
         borderRadius: '7px', overflowX: 'hidden', height: '100%',
-        border: `${imagePath || url ? 'solid' : 'dashed'} 2px var(--colour-text-main)`,
+        border: `${image || url ? 'solid' : 'dashed'} 2px var(--colour-text-main)`,
         display: 'flex', alignItems: 'center', justifyContent: 'center',
       }}
     >
-      {imagePath ? (
+      {image ? (
         <img
-          src={convertedImagePath}
+          src={image}
           alt="Caster"
           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
         />
@@ -53,9 +50,9 @@ function Preview({ imagePath, url }: { imagePath?: string | null, url: string })
 }
 
 export function CasterConfig({
-  caster, 
-  nameChange, handleChange, 
-  urlChange, imageChange, 
+  caster,
+  nameChange, handleChange,
+  urlChange, imageChange,
   i, onRemove
 }: Props): React.JSX.Element {
   const browse = async () => {
@@ -64,7 +61,15 @@ export function CasterConfig({
       directory: false,
       filters: [{ name: 'Images', extensions: ['png', 'jpg', 'jpeg', 'webp', 'gif'] }],
     });
-    if (typeof selected === 'string') imageChange(selected, i);
+    if (typeof selected !== 'string') return;   // cancelled
+
+    try {
+      // Copy into the app's logos folder and get back a URL the overlay can load too
+      const url = await invoke<string>('save_logo', { src: selected, name: `caster_${i}` });
+      imageChange(url, i);
+    } catch (e) {
+      console.error('Failed to save caster image:', e);
+    }
   };
 
   return (

@@ -8,6 +8,7 @@ use axum::{
 use tokio::sync::broadcast;
 use crate::types::WSPacket;
 use crate::store::StateStore;
+use std::path::PathBuf;
 
 #[cfg(not(debug_assertions))]
 use axum_embed::ServeEmbed;
@@ -15,7 +16,6 @@ use axum_embed::ServeEmbed;
 #[cfg(not(debug_assertions))]
 use rust_embed::RustEmbed;
 
-#[cfg(debug_assertions)]
 use tower_http::services::ServeDir;
 
 #[cfg(not(debug_assertions))]
@@ -49,7 +49,7 @@ impl WsBroadcaster {
   }
 
   /// Start WS server
-  pub fn start_server(&self, store: StateStore) {
+  pub fn start_server(&self, store: StateStore, logos_dir: PathBuf) {
     let state = WsAppState {
       broadcaster: self.clone(),
       store,
@@ -57,10 +57,11 @@ impl WsBroadcaster {
 
     tauri::async_runtime::spawn(async move {
       let app = Router::new()
-        .route("/ws", get(ws_handler));
+        .route("/ws", get(ws_handler))
+        .nest_service("/logos", ServeDir::new(logos_dir));
 
       #[cfg(not(debug_assertions))]
-      let serve_assets = ServeEmbed::<Assets>::with_index("index.html");
+      let app = app.fallback_service(ServeEmbed::<Assets>::with_index("index.html"));
 
       #[cfg(debug_assertions)]
       let app = app.fallback_service(ServeDir::new("../dist"));

@@ -3,9 +3,10 @@ import { useOverlaySocket } from '../hooks/useOverlaySocket';
 import { AppState, MatchPayload, SupportedGame, WSPacket } from '../types';
 
 import { Box, Typography } from '@mui/material';
+import { InGame } from '../components/overlay/inGame/inGame';
 
 export default function Overlay() {
-  const [state, setState] = useState<AppState>({
+  const [appState, setState] = useState<AppState>({
     active_game: null,
     overlay_mode: null,
     setup: null,
@@ -57,16 +58,51 @@ export default function Overlay() {
     )
   }
 
+  if (!appState || !appState.active_game) return <div>Loading state...</div>;
+
+  const activeGame: SupportedGame = appState.active_game;
+  const activeMatch = activeGame ? appState.match_data[activeGame] : null;
+
+  const renderMainPage = () => {
+    if (!appState || !appState.colours || !appState.setup || !appState.overlay_mode || !appState.casters) return;
+
+    switch (appState.overlay_mode.mode) {
+      case "starting_soon":
+        return <></>
+      case "map_screen":
+        return <></>
+      case "in_game":
+        return <InGame 
+                matchData={activeMatch}
+                game={activeGame}
+                colourData={appState.colours}
+                setupData={appState.setup}
+                overlayData={appState.overlay_mode}
+                casterData={appState.casters}
+              />
+      case "caster_camera":
+        return <></>
+      case "bans":
+        return <></>
+      case "map_pool":
+        return <></>
+      case "roster1":
+        return <></>
+      case "roster2":
+        return <></>
+      case "winner":
+        return <></>
+      case "player":
+        return <></>
+        
+      default:
+        return <Typography>Somehow you've made it here :O</Typography>
+    }
+  }
+
   return (
-    <>
-      <Box sx={{ color: '#36454F' }}>
-        <pre>{JSON.stringify(state.active_game, null, 2)}</pre>
-        <pre>{JSON.stringify(state.match_data, null, 2)}</pre>
-        <pre>{JSON.stringify(state.overlay_mode, null, 2)}</pre>
-        <pre>{JSON.stringify(state.setup, null, 2)}</pre>
-        <pre>{JSON.stringify(state.colours, null, 2)}</pre>
-        <pre>{JSON.stringify(state.casters, null, 2)}</pre>
-      </Box>
-    </>
+    <Box>
+      {renderMainPage()}
+    </Box>
   );
 }

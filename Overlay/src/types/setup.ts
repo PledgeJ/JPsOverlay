@@ -12,7 +12,7 @@ export interface Roster {
 export interface Team {
   name: string;
   short_name: string;
-  logo: string | null;
+  logo: string;
   roster: Roster;
 }
 

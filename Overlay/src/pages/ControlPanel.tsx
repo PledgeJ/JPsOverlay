@@ -22,23 +22,6 @@ export default function ControlPanel() {
   const activeGame = appState.active_game;
   const activeMatch = activeGame ? appState.match_data[activeGame] : null;
 
-  // const addScore = async () => {
-  //   try {
-  //     const currentOverwatchData = appState.match_data["OVERWATCH"]
-
-  //     const newMatchState: OverwatchMatchData = {
-  //       ...currentOverwatchData,
-  //       scores: { team_1: currentOverwatchData.scores.team_1 + 1, team_2: 0 },
-  //     };
-
-  //     await invoke('set_match_data', {
-  //       payload: { game: 'overwatch', ...newMatchState }
-  //     });
-  //   } catch (err) {
-  //     console.error('Failed to add score:', err);
-  //   }
-  // }
-
   const handleSwapScene = async (newMode: OverlayMode) => {
     if (!appState.overlay_mode) return;
 

@@ -17,7 +17,7 @@ pub struct Roster {
 pub struct Team {
   pub name: String,
   pub short_name: String,
-  pub logo: Option<String>,
+  pub logo: String,
   pub roster: Roster
 }
 

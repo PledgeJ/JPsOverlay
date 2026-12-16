@@ -87,7 +87,7 @@ impl Default for AppState {
         team_1: Team {
           name: "Team1".into(),
           short_name: "T1".into(),
-          logo: None,
+          logo: "".into(),
           roster: Roster {
             active: vec![],
             subs: "".into()
@@ -96,7 +96,7 @@ impl Default for AppState {
         team_2: Team {
           name: "Team2".into(),
           short_name: "T2".into(),
-          logo: None,
+          logo: "".into(),
           roster: Roster {
             active: vec![],
             subs: "".into()

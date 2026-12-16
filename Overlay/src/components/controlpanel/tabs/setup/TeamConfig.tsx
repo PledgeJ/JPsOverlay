@@ -2,7 +2,7 @@ import { Box, Button, Typography } from "@mui/material";
 import { Team, TeamColour } from "../../../../types";
 import React from 'react'
 import { UserInput } from "../../utilities/UserInput";
-import { convertFileSrc } from "@tauri-apps/api/core";
+import { invoke } from "@tauri-apps/api/core";
 import { open } from '@tauri-apps/plugin-dialog';
 
 interface SetupProps {
@@ -30,14 +30,18 @@ export function TeamConfig({
       directory: false,
       filters: [{ name: 'Images', extensions: ['png', 'jpg', 'jpeg', 'webp', 'gif'] }],
     });
-    if (typeof selected === 'string') onLogoChange(selected, teamNumber);
-  };
+    if (typeof selected !== 'string') return; 
 
-  let convertedImagePath = ""
-  if (team.logo) {
-    const rawPath = team.logo
-    convertedImagePath = convertFileSrc(rawPath)
-  }
+    try {
+      const url = await invoke<string>('save_logo', {
+        src: selected,
+        name: `team_${teamNumber}`,
+      });
+      onLogoChange(url, teamNumber); 
+    } catch (e) {
+      console.error('Failed to save logo:', e);
+    }
+  };
 
   return (
     <Box sx={{
@@ -60,8 +64,8 @@ export function TeamConfig({
         >
           {team.logo ? (
             <img
-              src={convertedImagePath}
-              alt="Caster"
+              src={team.logo}
+              alt={`${team.name} logo`}
               style={{ width: '100%', height: '100%', objectFit: 'contain' }}
             />
           ) : (
