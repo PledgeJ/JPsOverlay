@@ -25,7 +25,7 @@ function Preview({ path }: { path?: string | null }) {
       sx={{
         width: '35%', height: '183px', flexShrink: 0,
         borderRadius: '7px', overflowX: 'hidden',
-        border: `${path ? 'solid' : 'dashed'} 1px var(--colour-text-main)`,
+        border: `${path ? 'solid' : 'dashed'} 2px var(--colour-text-main)`,
         display: 'flex', alignItems: 'center', justifyContent: 'center'
       }}
     >

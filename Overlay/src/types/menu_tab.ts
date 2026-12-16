@@ -6,4 +6,5 @@ export type MenuTab =
   | 'ROSTER2'
   | 'CASTERS'
   | 'COLOURS'
-  | 'SCENES';
+  | 'SCENES'
+  | 'MAP_POOL';

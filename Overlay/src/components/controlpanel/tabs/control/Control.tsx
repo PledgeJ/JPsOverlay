@@ -14,10 +14,11 @@ interface SetupProps {
   currentGame: SupportedGame
   players: RosterPlayer[]
   teamColours: TeamColours
+  names: {team_1: string, team_2: string}
 }
 
 export function Control({
-  overlayData, handleSwapScene, currentGame, players, teamColours
+  overlayData, handleSwapScene, currentGame, players, teamColours, names
 }: SetupProps): React.JSX.Element {
   
   if (!overlayData) {
@@ -115,6 +116,7 @@ export function Control({
             handleSwapScene={handleSwapScene}
             team1Colour={teamColours.team_1.main}
             team2Colour={teamColours.team_2.main}
+            names={names}
           />
         </Box>
 

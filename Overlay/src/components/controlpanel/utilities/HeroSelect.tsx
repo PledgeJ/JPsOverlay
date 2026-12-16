@@ -1,4 +1,4 @@
-import { FormControl, MenuItem, Select } from '@mui/material';
+import { FormControl, InputLabel, MenuItem, Select } from '@mui/material';
 import React from 'react';
 import { SupportedGame } from '../../../types';
 import { OW_HEROES } from '../../../models/OVERWATCH/OWHeroList';
@@ -7,20 +7,26 @@ interface SelectProps {
   onChange: (hero: string) => void;
   game: SupportedGame;
   hero: string;
+  disabled?: boolean
 }
 
 export function HeroSelect({
   hero,
   onChange,
   game,
+  disabled
 }: SelectProps): React.JSX.Element {
   return (
-    <FormControl fullWidth>
+    <FormControl fullWidth disabled={disabled}>
+      <InputLabel id="label">Hero</InputLabel>
       <Select
-        id="hero-select"
+        labelId="label"
+        label="Hero"
         value={hero}
         onChange={(e) => onChange(e.target.value)}
       >
+        <MenuItem value={""}>None</MenuItem>
+
         {game == "OVERWATCH" && 
           OW_HEROES.map((i) => (
             <MenuItem key={i} value={`/OVERWATCH/heroPortrait/${i}.webp`}>{i}</MenuItem>

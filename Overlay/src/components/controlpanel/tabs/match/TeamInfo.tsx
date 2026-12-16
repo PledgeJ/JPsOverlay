@@ -16,7 +16,7 @@ export function TeamInfo({
   const right = isFlipped ? team1 : team2
 
   return (
-    <Box sx={{margin: 2, display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
+    <Box sx={{margin: 3.5, display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
       <Box sx={{ display: 'flex', alignItems: 'center' }}>
         {/* Team1 Name */}
         <Box

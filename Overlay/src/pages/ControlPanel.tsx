@@ -87,6 +87,7 @@ export default function ControlPanel() {
                 currentGame={activeGame}
                 players={[...appState.setup.team_1.roster.active, ...appState.setup.team_2.roster.active]}
                 teamColours={appState.colours.main}
+                names={{team_1: appState.setup.team_1.short_name, team_2: appState.setup.team_2.short_name}}
               />
 
       case "ROSTER1":
@@ -96,6 +97,8 @@ export default function ControlPanel() {
       case "CASTERS":
         return <Casters casterData={appState.casters}/>
       case "COLOURS":
+        return <></>
+      case "MAP_POOL":
         return <></>
         
       default:

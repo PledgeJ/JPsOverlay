@@ -4,10 +4,10 @@ export interface Scores {
 }
 
 export interface MatchMap {
-  map: string | null;
-  team_1_ban: string | null;
-  team_2_ban: string | null;
-  winner: number | null;
+  map: string;
+  team_1_ban: string;
+  team_2_ban: string;
+  winner: number;
 }
 
 export interface RocketLeagueInGame {

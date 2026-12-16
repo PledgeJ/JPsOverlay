@@ -29,7 +29,7 @@ function Preview({ imagePath, url }: { imagePath?: string | null, url: string })
       sx={{
         width: '48%', flexShrink: 0, aspectRatio: '16/9',
         borderRadius: '7px', overflowX: 'hidden', height: '100%',
-        border: `${imagePath || url ? 'solid' : 'dashed'} 1px var(--colour-text-main)`,
+        border: `${imagePath || url ? 'solid' : 'dashed'} 2px var(--colour-text-main)`,
         display: 'flex', alignItems: 'center', justifyContent: 'center',
       }}
     >

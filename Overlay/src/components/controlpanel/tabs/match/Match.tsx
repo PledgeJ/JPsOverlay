@@ -19,7 +19,8 @@ export function Match({
 }: SetupProps): React.JSX.Element {
   const updateMatch = async (payload: MatchData, game: SupportedGame) => {
     try {
-      await invoke('set_match_data', { payload: { game: 'overwatch', payload } });
+      console.log()
+      await invoke('set_match_data', { payload });
     } catch (err) {
       console.error(`Failed to update matchData (${game}): ${err}`);
     }
@@ -28,7 +29,13 @@ export function Match({
   const fetchMatchPage = () => {
     switch (game) {
       case "OVERWATCH":
-        return <OverwatchMatch matchData={matchData as OverwatchMatchData} updateMatch={(p) => updateMatch(p, "OVERWATCH")}/>
+        return <OverwatchMatch
+                 matchData={matchData as OverwatchMatchData} 
+                 updateMatch={(p) => updateMatch(p, "OVERWATCH")}
+                 teamColours={colourData.main}
+                 names={{ team_1: setupData.team_1.short_name, team_2: setupData.team_2.short_name }}
+                 ft={setupData.ft}
+                />
       default:
         return <Typography>Somehow you've made it here :O</Typography>
     }
@@ -59,8 +66,9 @@ export function Match({
         }}
         isFlipped={overlayData.modifier.in_game_flipped}
       />
-
-      {fetchMatchPage()}
+      <Box sx={{m: 2, flex: 1}}>
+        {fetchMatchPage()}
+      </Box>
     </Box>
   )
   

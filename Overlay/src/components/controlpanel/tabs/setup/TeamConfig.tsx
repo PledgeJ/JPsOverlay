@@ -9,7 +9,7 @@ interface SetupProps {
   team: Team
   colours: TeamColour
   teamNumber: 1 | 2
-  onNameChange: (name: string, team: 1|2) => void
+  onNameChange: (type: 'name'|'short_name', name: string, team: 1|2) => void
   onLogoChange: (url: string, team: 1|2) => void
   onColourChange: (hex: string, team: 1|2, type: 'main' | 'text') => void
   onColourReset: (team: 1|2) => void
@@ -44,14 +44,17 @@ export function TeamConfig({
       bgcolor: 'var(--colour-card)', p: 3, display: 'flex', flexDirection: 'column', gap: 3, borderRadius: 3,
       border: `3px solid ${colours.main}`
     }}>
-      <UserInput label="Name" value={team.name} onChange={(value) => onNameChange(value, teamNumber)} width={400}/>
+      <Box sx={{display: 'flex', gap: 2}}>
+        <UserInput label="Name" value={team.name} onChange={(value) => onNameChange('name', value, teamNumber)} width={'100%'}/>
+        <UserInput label="Short" value={team.short_name} onChange={(value) => onNameChange('short_name', value, teamNumber)} width={'22%'} maxLength={5}/>
+      </Box>
 
       <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
         <Box
           sx={{
             width: '20%', flexShrink: 0, aspectRatio: '1/1',
             borderRadius: '7px', overflowX: 'hidden', height: '100%',
-            border: `${team.logo ? 'solid' : 'dashed'} 1px var(--colour-text-main)`,
+            border: `${team.logo ? 'solid' : 'dashed'} 2px var(--colour-text-main)`,
             display: 'flex', alignItems: 'center', justifyContent: 'center', mr: 1
           }}
         >

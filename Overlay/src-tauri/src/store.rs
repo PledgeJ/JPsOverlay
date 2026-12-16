@@ -30,12 +30,12 @@ impl Default for AppState {
           team_1: 0,
           team_2: 0,
         },
-        current_map_index: 0,
+        current_map_index: 1,
         curr: MatchMap {
-          map: None,
-          team_1_ban: None,
-          team_2_ban: None,
-          winner: None,
+          map: "".into(),
+          team_1_ban: "".into(),
+          team_2_ban: "".into(),
+          winner: 0,
         },
         prev: vec![],
       }),
@@ -86,6 +86,7 @@ impl Default for AppState {
       setup: Some(SetupPayload {
         team_1: Team {
           name: "Team1".into(),
+          short_name: "T1".into(),
           logo: None,
           roster: Roster {
             active: vec![],
@@ -94,6 +95,7 @@ impl Default for AppState {
         },
         team_2: Team {
           name: "Team2".into(),
+          short_name: "T2".into(),
           logo: None,
           roster: Roster {
             active: vec![],

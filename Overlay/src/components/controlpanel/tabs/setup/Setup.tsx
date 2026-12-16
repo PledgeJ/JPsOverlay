@@ -15,15 +15,15 @@ export function Setup({
   setupData,
   colourData,
 }: SetupProps): React.JSX.Element {
-  const changeName = async (name: string, team: 1|2) => {
-    updateSetup('name', team, name)
+  const changeName = async (type: 'name'|'short_name', name: string, team: 1|2) => {
+    updateSetup(type, team, name)
   }
 
   const changeLogo = async (url: string, team: 1 | 2) => {
     updateSetup('logo', team, url)
   }
 
-  const updateSetup = async (type: 'logo'|'name', team: 1|2, value: string) => {
+  const updateSetup = async (type: 'logo'|'name'|'short_name', team: 1|2, value: string) => {
     if (!setupData) return;
     const teamKey = team === 1 ? 'team_1' : 'team_2'
 

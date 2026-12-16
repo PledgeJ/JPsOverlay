@@ -15,7 +15,7 @@ export function AddSection({
       component="a"
       onClick={onClick}
       sx={{ 
-        width: '100%', height: height, border: 'dashed 1.5px var(--colour-text-mute)', borderRadius: 3,
+        width: '100%', height: height, border: 'dashed 2px var(--colour-text-mute)', borderRadius: 3,
         display: 'flex', justifyContent: 'center', alignItems: 'center', cursor: 'pointer'
       }}
     >

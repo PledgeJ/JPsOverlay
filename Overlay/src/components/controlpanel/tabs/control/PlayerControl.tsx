@@ -11,10 +11,11 @@ interface SetupProps {
   handleSwapScene: (newMode: OverlayMode) => void;
   team1Colour: string
   team2Colour: string
+  names: {team_1: string, team_2: string}
 }
 
 export function PlayerControl({
-  currentGame, overlayData, changePlayer, players, handleSwapScene, team1Colour, team2Colour
+  currentGame, overlayData, changePlayer, players, handleSwapScene, team1Colour, team2Colour, names
 }: SetupProps): React.JSX.Element {
   const handleTeamChange = (value: number) => (e: React.ChangeEvent<HTMLInputElement>) => {
     changePlayer(e.target.checked ? value : 0, 'team')
@@ -40,12 +41,12 @@ export function PlayerControl({
 
         <Box sx={{display: 'flex', alignItems: 'center'}}>
           <Checkbox checked={overlayData.player.team === 1} onChange={handleTeamChange(1)}/>
-          <Typography sx={{ color: team1Colour }}>Team 1</Typography>
+          <Typography sx={{ color: team1Colour }}>{names.team_1}</Typography>
         </Box>
 
         <Box sx={{display: 'flex', alignItems: 'center'}}>
           <Checkbox checked={overlayData.player.team === 2} onChange={handleTeamChange(2)}/>
-          <Typography sx={{ color: team2Colour }}>Team 2</Typography>
+          <Typography sx={{ color: team2Colour }}>{names.team_2}</Typography>
         </Box>
 
         {/* <FormControl fullWidth>
