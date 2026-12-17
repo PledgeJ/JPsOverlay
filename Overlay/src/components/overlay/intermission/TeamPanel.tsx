@@ -10,7 +10,6 @@ interface Props {
   align: 'left' | 'right';
 }
 
-// Same team block as OWGameOverlay: logo, name, ban, score (mirrored on the right)
 export function TeamPanel({ side, align }: Props): React.JSX.Element {
   const isLeft = align === 'left';
 
@@ -59,7 +58,7 @@ export function TeamPanel({ side, align }: Props): React.JSX.Element {
   return (
     <Box sx={{
       display: 'flex', alignItems: 'center',
-      // Scale everything (including TeamPicture's fixed sizes) from the outer edge so it stays inside the bar
+      // Scale everything
       transform: `scale(${SCALE})`,
       transformOrigin: isLeft ? 'left center' : 'right center',
     }}>

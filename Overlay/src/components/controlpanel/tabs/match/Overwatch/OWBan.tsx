@@ -44,7 +44,7 @@ export function OWBan({
   return (
     <Box sx={{display: 'flex', flex: 1, gap: 2}}>
       <Preview path={ban} name={name} col={colour}/>
-      <HeroSelect onChange={onSelectBan} hero={ban} game={"OVERWATCH"} disabled={disable}/>
+      <HeroSelect portrait onChange={onSelectBan} hero={ban} game={"OVERWATCH"} disabled={disable}/>
     </Box>
   )
 }

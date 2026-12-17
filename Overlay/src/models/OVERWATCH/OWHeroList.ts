@@ -18,6 +18,7 @@ export const OW_HEROES = [
     "Genji",
     "Hanzo",
     "Hazard",
+    "Hudson",
     "Illari",
     "Jetpack Cat",
     "Junker Queen",

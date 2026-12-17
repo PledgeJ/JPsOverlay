@@ -1,12 +1,14 @@
 import { Box } from '@mui/material';
 import React from 'react';
-import { buildTheme, Side } from './theme';
+import { PopUpMode, IntermissionPage, buildTheme, Side } from './theme';
 import { MapStrip } from './MapStrip';
 import { CameraGrid } from './CameraGrid';
+import { RosterPanel } from './RosterPanel';
 import { TeamBar } from './TeamBar';
 import { CasterPayload, ColourPayload, OverlayPayload, OverwatchMatchData, SetupPayload } from '../../../types';
 
 interface Props {
+  view: IntermissionPage;
   matchData: OverwatchMatchData;
   colourData: ColourPayload;
   casterData: CasterPayload;
@@ -16,8 +18,8 @@ interface Props {
 
 const safeLogo = (l: string) => (l?.startsWith('http') ? l : '');
 
-export default function OWCasterScreen({
-  matchData, colourData, casterData, overlayData, setupData,
+export default function OWIntermission({
+  view, matchData, colourData, casterData, overlayData, setupData,
 }: Props): React.JSX.Element {
   if (!matchData || !colourData || !setupData || !overlayData) {
     return <h1>Loading...</h1>;
@@ -25,7 +27,6 @@ export default function OWCasterScreen({
 
   const theme = buildTheme(colourData);
 
-  // Main colours belong to the team, so they move with it when sides are flipped
   const team1: Side = {
     team: setupData.team_1, score: matchData.scores.team_1, ban: matchData.curr.team_1_ban,
     logo: safeLogo(setupData.team_1.logo), colour: colourData.main.team_1,
@@ -35,12 +36,27 @@ export default function OWCasterScreen({
     logo: safeLogo(setupData.team_2.logo), colour: colourData.main.team_2,
   };
 
+  // The pop-up takes over the bar on any of these screens, then a roster title, otherwise the teams
+  const popup = overlayData.pop_up;
+  const popUpMode: PopUpMode =
+    popup?.show ? 'message' :
+    view === 'roster1' ? 'roster1' :
+    view === 'roster2' ? 'roster2' :
+    'teams';
 
   return (
     <Box sx={{ width: 1920, height: 1080, position: 'relative', overflow: 'hidden' }}>
-      <MapStrip matchData={matchData} ft={setupData.ft} team1={team1} team2={team2} theme={theme} />
-      <CameraGrid casterData={casterData} frameColour={theme.frame} />
-      <TeamBar left={team1} right={team2} theme={theme} ft={setupData.ft} popup={overlayData.pop_up} />
+      <CameraGrid casterData={casterData} frameColour={theme.frame} view={view} />
+      <MapStrip
+        matchData={matchData} ft={setupData.ft} team1={team1} team2={team2}
+        theme={theme} view={view}
+      />
+      <RosterPanel side={team1} active={view === 'roster1'} />
+      <RosterPanel side={team2} active={view === 'roster2'} />
+      <TeamBar
+        left={team1} right={team2} theme={theme} ft={setupData.ft}
+        popUp={popUpMode} roster1={team1} roster2={team2} popUpMessage={popup?.message ?? ''}
+      />
     </Box>
   );
 }

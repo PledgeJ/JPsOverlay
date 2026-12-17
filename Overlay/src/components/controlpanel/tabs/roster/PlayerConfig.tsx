@@ -33,7 +33,7 @@ function Preview({ path }: { path?: string | null }) {
         <img
           src={path}
           alt="Hero"
-          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+          style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', top: 10 }}
         />
       ) : 
       // url ? (
@@ -66,8 +66,8 @@ export function PlayerConfig({
         <Preview path={player.hero} />
 
         <Box sx={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 1 }}>
-          <UserInput label="Name" value={player.name} onChange={(value) => nameChange(value, i)} width={'100%'}/>
-          <UserInput label="Role" value={player.role} onChange={(value) => roleChange(value, i)} width={'100%'}/>
+          <UserInput label="Name" value={player.name} onChange={(value) => nameChange(value, i)} width={'100%'} maxLength={16}/>
+          <UserInput label="Role" value={player.role} onChange={(value) => roleChange(value, i)} width={'100%'} maxLength={13}/>
           <HeroSelect hero={player.hero} onChange={(value) => heroChange(value, i)} game={currentGame}/>
         </Box>
       </Box>

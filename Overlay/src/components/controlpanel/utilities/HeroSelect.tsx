@@ -8,13 +8,15 @@ interface SelectProps {
   game: SupportedGame;
   hero: string;
   disabled?: boolean
+  portrait?: boolean
 }
 
 export function HeroSelect({
   hero,
   onChange,
   game,
-  disabled
+  disabled,
+  portrait
 }: SelectProps): React.JSX.Element {
   return (
     <FormControl fullWidth disabled={disabled}>
@@ -29,7 +31,7 @@ export function HeroSelect({
 
         {game == "OVERWATCH" && 
           OW_HEROES.map((i) => (
-            <MenuItem key={i} value={`/OVERWATCH/heroPortrait/${i}.webp`}>{i}</MenuItem>
+            <MenuItem key={i} value={portrait ? `/OVERWATCH/heroPortrait/${i}.webp` : `/OVERWATCH/characters/${i}.webp`}>{i}</MenuItem>
           ))
         }
       </Select>

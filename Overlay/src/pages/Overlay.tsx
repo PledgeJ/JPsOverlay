@@ -4,7 +4,15 @@ import { AppState, MatchPayload, SupportedGame, WSPacket } from '../types';
 
 import { Box, Typography } from '@mui/material';
 import { InGame } from '../components/overlay/inGame/inGame';
-import OWCasterScreen from '../components/overlay/cameras/OWCasterScreen';
+import OWIntermission from '../components/overlay/intermission/OWIntermission';
+import { IntermissionPage } from '../components/overlay/intermission/theme';
+
+const INTERMISSION_SCREENS: Partial<Record<string, IntermissionPage>> = {
+  caster_camera: 'cameras',
+  map_screen: 'maps',
+  roster1: 'roster1',
+  roster2: 'roster2',
+};
 
 export default function Overlay() {
   const [appState, setState] = useState<AppState>({
@@ -70,8 +78,6 @@ export default function Overlay() {
     switch (appState.overlay_mode.mode) {
       case "starting_soon":
         return <></>
-      case "map_screen":
-        return <></>
       case "in_game":
         return <InGame 
                 matchData={activeMatch}
@@ -81,21 +87,20 @@ export default function Overlay() {
                 overlayData={appState.overlay_mode}
                 casterData={appState.casters}
               />
-      case "caster_camera":
-        return <OWCasterScreen 
-                matchData={activeMatch}
-                colourData={appState.colours}
-                casterData={appState.casters}
-                overlayData={appState.overlay_mode}
-                setupData={appState.setup}
-              />
+      case 'caster_camera':
+      case 'map_screen':
+      case 'roster1':
+      case 'roster2':
+        return (
+          <OWIntermission
+            view={INTERMISSION_SCREENS[appState.overlay_mode.mode] ?? 'cameras'}
+            matchData={activeMatch} colourData={appState.colours} casterData={appState.casters}
+            overlayData={appState.overlay_mode} setupData={appState.setup}
+          />
+        );
       case "bans":
         return <></>
       case "map_pool":
-        return <></>
-      case "roster1":
-        return <></>
-      case "roster2":
         return <></>
       case "winner":
         return <></>
