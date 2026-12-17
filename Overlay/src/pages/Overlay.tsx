@@ -4,6 +4,7 @@ import { AppState, MatchPayload, SupportedGame, WSPacket } from '../types';
 
 import { Box, Typography } from '@mui/material';
 import { InGame } from '../components/overlay/inGame/inGame';
+import OWCasterScreen from '../components/overlay/cameras/OWCasterScreen';
 
 export default function Overlay() {
   const [appState, setState] = useState<AppState>({
@@ -81,7 +82,13 @@ export default function Overlay() {
                 casterData={appState.casters}
               />
       case "caster_camera":
-        return <></>
+        return <OWCasterScreen 
+                matchData={activeMatch}
+                colourData={appState.colours}
+                casterData={appState.casters}
+                overlayData={appState.overlay_mode}
+                setupData={appState.setup}
+              />
       case "bans":
         return <></>
       case "map_pool":

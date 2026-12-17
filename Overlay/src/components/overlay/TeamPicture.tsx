@@ -21,7 +21,7 @@ export function TeamPicture({
   return (
     <Box
       sx={{
-        height: 48, width: check !== '' && show ? 48 : 0,
+        height: 47, width: check !== '' && show ? 47 : 0,
         border: check !== '' && show ? `${colour} 2px solid`: 'none',
         borderRadius: 1,
         backgroundColor: `color-mix(in srgb, ${colour}, black 25%)`,

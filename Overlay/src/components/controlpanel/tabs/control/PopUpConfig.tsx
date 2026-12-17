@@ -23,7 +23,7 @@ export function PopUpConfig({
       }}>POP UP</Typography>
       
       <Box sx={{display: 'flex', justifyContent: 'center', alignItems: 'center', px: 3, gap: 2}}>
-        <UserInput label="Message" value={popup.message} onChange={(s) => handleSetPopUp(s, popup.show)} width={885}/>
+        <UserInput label="Message" value={popup.message} onChange={(s) => handleSetPopUp(s, popup.show)} maxLength={85} width={885}/>
 
         <Button 
           variant="scene" color={ popup.show ? 'active' : undefined } 
