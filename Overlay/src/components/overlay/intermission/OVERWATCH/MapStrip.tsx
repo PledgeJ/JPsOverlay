@@ -1,10 +1,10 @@
 import { Box } from '@mui/material';
 import React from 'react';
-import { IntermissionPage, EASE, EDGE, ENTER_AT, isRoster, ScreenTheme, Side, TIMING } from './theme';
 import { MapSlot, SlotState } from './MapSlot';
-import { MatchMap, OverwatchMatchData } from '../../../types';
-import { shortenMap } from '../../../models/OVERWATCH/OWMapList';
-import { getNameFromPath } from '../../controlpanel/utilities/HandleNames';
+import { MatchMap, OverwatchMatchData } from '../../../../types';
+import { EASE, EDGE, ENTER_AT, IntermissionPage, isRoster, ScreenTheme, Side, TIMING } from '../../theme';
+import { shortenMap } from '../../../../models/OVERWATCH/OWMapList';
+import { getNameFromPath } from '../../../controlpanel/utilities/HandleNames';
 
 interface Props {
   matchData: OverwatchMatchData;
@@ -49,8 +49,6 @@ export function MapStrip({ matchData, ft, team1, team2, theme, view }: Props): R
     );
   }
 
-  // On the roster screens the strip slides up off the top, out of the way of the player cards.
-  // Leaving goes straight away, coming back waits for the cards to close.
   const hidden = isRoster(view);
 
   return (

@@ -1,6 +1,6 @@
 import { Box, Typography } from '@mui/material';
 import React from 'react';
-import { Side } from './theme';
+import { Side } from '../theme';
 
 interface Props {
   side: Side;

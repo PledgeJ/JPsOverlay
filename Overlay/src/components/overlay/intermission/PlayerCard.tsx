@@ -1,7 +1,7 @@
 import { Box, Typography } from '@mui/material';
 import React from 'react';
 import { RosterPlayer } from '../../../types';
-import { EASE, ROSTER_CARD_HEIGHT, Side, TIMING, stagger, timing } from './theme';
+import { EASE, ROSTER_CARD_HEIGHT, Side, TIMING, stagger, timing } from '../theme';
 
 interface Props {
   player: RosterPlayer;

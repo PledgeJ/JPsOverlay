@@ -1,7 +1,7 @@
 import { Box, Typography } from '@mui/material';
 import React from 'react';
 import { TeamColour } from '../../../types';
-import { ScreenTheme } from './theme';
+import { ScreenTheme } from '../theme';
 import { TeamPicture } from '../TeamPicture';
 
 interface Props {

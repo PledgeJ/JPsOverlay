@@ -2,7 +2,7 @@ import { Box, Typography } from '@mui/material';
 import React from 'react';
 import { TeamPanel } from './TeamPanel';
 import { PopUp } from './PopUp';
-import { BAR_HEIGHT, EDGE, PopUpMode, EASE, ScreenTheme, Side, TIMING } from './theme';
+import { BAR_HEIGHT, EDGE, PopUpMode, EASE, ScreenTheme, Side, TIMING } from '../theme';
 
 interface Props {
   left: Side;

@@ -1,7 +1,7 @@
 import { Box, Typography } from '@mui/material';
 import React from 'react';
-import { IntermissionPage, EASE, ScreenTheme, Side, TIMING, stagger as staggerFor, timing } from './theme';
-import { WinnerBadge } from './WinnerBadge';
+import { IntermissionPage, EASE, ScreenTheme, Side, TIMING, stagger as staggerFor, timing } from '../../theme';
+import { WinnerBadge } from '../WinnerBadge';
 import { BanTile } from './BanTile';
 
 export type SlotState = 'done' | 'current' | 'future';

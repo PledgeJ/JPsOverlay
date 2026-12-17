@@ -1,6 +1,6 @@
 import { Box } from '@mui/material';
 import React from 'react';
-import { BAR_HEIGHT, EDGE, ROSTER_GAP, Side } from './theme';
+import { BAR_HEIGHT, EDGE, ROSTER_GAP, Side } from '../theme';
 import { PlayerCard } from './PlayerCard';
 
 interface Props {

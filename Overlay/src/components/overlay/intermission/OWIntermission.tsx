@@ -1,11 +1,11 @@
 import { Box } from '@mui/material';
 import React from 'react';
-import { PopUpMode, IntermissionPage, buildTheme, Side } from './theme';
-import { MapStrip } from './MapStrip';
+import { PopUpMode, IntermissionPage, buildTheme, Side } from '../theme';
 import { CameraGrid } from './CameraGrid';
 import { RosterPanel } from './RosterPanel';
 import { TeamBar } from './TeamBar';
 import { CasterPayload, ColourPayload, OverlayPayload, OverwatchMatchData, SetupPayload } from '../../../types';
+import { MapStrip } from './OVERWATCH/MapStrip';
 
 interface Props {
   view: IntermissionPage;

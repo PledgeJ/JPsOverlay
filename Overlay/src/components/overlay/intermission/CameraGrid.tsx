@@ -1,6 +1,6 @@
 import { Box } from '@mui/material';
 import React from 'react';
-import { IntermissionPage, EASE, TIMING, timing } from './theme';
+import { IntermissionPage, EASE, TIMING, timing } from '../theme';
 import { CasterPayload } from '../../../types';
 import { Camera } from '../Camera';
 

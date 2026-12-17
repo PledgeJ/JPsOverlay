@@ -1,4 +1,4 @@
-import { ColourPayload, Team, TeamColour } from "../../../types";
+import { ColourPayload, Team, TeamColour } from "../../types";
 
 export interface Side {
   team: Team;

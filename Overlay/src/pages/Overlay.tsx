@@ -5,7 +5,8 @@ import { AppState, MatchPayload, SupportedGame, WSPacket } from '../types';
 import { Box, Typography } from '@mui/material';
 import { InGame } from '../components/overlay/inGame/inGame';
 import OWIntermission from '../components/overlay/intermission/OWIntermission';
-import { IntermissionPage } from '../components/overlay/intermission/theme';
+import { IntermissionPage } from '../components/overlay/theme';
+import StartingSoon from '../components/overlay/startingSoon/StartingSoon';
 
 const INTERMISSION_SCREENS: Partial<Record<string, IntermissionPage>> = {
   caster_camera: 'cameras',
@@ -77,7 +78,11 @@ export default function Overlay() {
 
     switch (appState.overlay_mode.mode) {
       case "starting_soon":
-        return <></>
+        return <StartingSoon 
+                setupData={appState.setup}
+                colourData={appState.colours}
+                overlayData={appState.overlay_mode}
+              />
       case "in_game":
         return <InGame 
                 matchData={activeMatch}
