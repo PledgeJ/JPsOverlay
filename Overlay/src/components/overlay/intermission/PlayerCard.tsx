@@ -16,14 +16,12 @@ const HEAD_GAP = 28;      // space between the top of the card and the top of th
 const FADE_HEIGHT = 140;  // how far the colour fade reaches up the image above the name
 const NAME_HEIGHT = 120;
 
-// One player. The card rises up out of the bottom bar when its roster screen is shown.
 export function PlayerCard({ player, side, index, active }: Props): React.JSX.Element {
   const t = timing(active);
   const delay = stagger(index, active);
   const dark = `color-mix(in srgb, ${side.colour.main}, black 25%)`;
 
   return (
-    // Outer box grows from the bottom up and clips the card inside it
     <Box sx={{
       position: 'relative', flex: 1, minWidth: 0, maxWidth: 320,
       height: active ? CARD_HEIGHT : 0,
@@ -33,14 +31,12 @@ export function PlayerCard({ player, side, index, active }: Props): React.JSX.El
       <Box sx={{
         position: 'absolute', left: 0, right: 0, bottom: 0, height: CARD_HEIGHT,
         borderRadius: '12px', overflow: 'hidden',
-        // Thick frame in the team colour, like the camera frames
         border: `${BORDER}px solid ${side.colour.main}`, bgcolor: dark, boxSizing: 'border-box',
         opacity: active ? 1 : 0,
         transition: `opacity ${TIMING.fade}ms ease ${t.content + delay}ms`,
       }}>
 
-        {/* Hero portrait: fills the whole card, pinned to the top with a gap above the head.
-            The bottom of the image runs underneath the name. */}
+        {/* Hero portrait */}
         <Box sx={{
           position: 'absolute', left: 0, right: 0, top: HEAD_GAP, bottom: 0,
           display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -61,7 +57,7 @@ export function PlayerCard({ player, side, index, active }: Props): React.JSX.El
           )}
         </Box>
 
-        {/* Role and name, on top of the image. The fade keeps the text readable over the hero's legs. */}
+        {/* Role and name */}
         <Box sx={{
           position: 'absolute', left: 0, right: 0, bottom: 0, height: NAME_HEIGHT + FADE_HEIGHT,
           px: 2.5, pb: 2.5, zIndex: 1,

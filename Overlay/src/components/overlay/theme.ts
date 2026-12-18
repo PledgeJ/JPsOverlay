@@ -60,11 +60,8 @@ export const TIMING = {
 
 export const EASE = 'cubic-bezier(0.65, 0, 0.35, 1)';
 
-// Everything that's leaving starts straight away. Everything that's arriving waits until
-// the leaving parts have mostly gone, so any screen can switch to any other
-// (cameras -> maps, maps -> roster 1, roster 1 -> roster 2, ...).
-const CLOSE_AT = TIMING.fade * 0.6;                    // containers close once their contents have faded
-export const ENTER_AT = CLOSE_AT + TIMING.open * 0.85;  // arrivals start once closing is nearly done
+const CLOSE_AT = TIMING.fade * 0.6;                   
+export const ENTER_AT = CLOSE_AT + TIMING.open * 0.85; 
 
 export function timing(active: boolean): { container: number; content: number; camera: number } {
   return active
@@ -72,5 +69,4 @@ export function timing(active: boolean): { container: number; content: number; c
     : { container: CLOSE_AT, content: 0, camera: 0 };
 }
 
-// Arrivals stagger one after another, departures all go together
 export const stagger = (index: number, active: boolean): number => (active ? index * TIMING.stagger : 0);

@@ -1,12 +1,14 @@
 import { useState, useCallback } from 'react';
 import { useOverlaySocket } from '../hooks/useOverlaySocket';
-import { AppState, MatchPayload, SupportedGame, WSPacket } from '../types';
+import { AppState, MatchPayload, OverlayMode, SupportedGame, WSPacket } from '../types';
+import { PageWipe } from '../components/overlay/PageWipe';
 
 import { Box, Typography } from '@mui/material';
 import { InGame } from '../components/overlay/inGame/inGame';
 import OWIntermission from '../components/overlay/intermission/OWIntermission';
 import { IntermissionPage } from '../components/overlay/theme';
 import StartingSoon from '../components/overlay/startingSoon/StartingSoon';
+import { usePageWipe } from '../components/overlay/usePageWipe';
 
 const INTERMISSION_SCREENS: Partial<Record<string, IntermissionPage>> = {
   caster_camera: 'cameras',
@@ -14,6 +16,8 @@ const INTERMISSION_SCREENS: Partial<Record<string, IntermissionPage>> = {
   roster1: 'roster1',
   roster2: 'roster2',
 };
+
+const pageGroup = (mode: OverlayMode): string => (INTERMISSION_SCREENS[mode] ? 'intermission' : mode);
 
 export default function Overlay() {
   const [appState, setState] = useState<AppState>({
@@ -58,6 +62,8 @@ export default function Overlay() {
 
   const { isConnected } = useOverlaySocket(handlePacket);
 
+  const { shownMode, wipeId } = usePageWipe(appState.overlay_mode?.mode, pageGroup);
+
   if (!isConnected) {
     return (
       <Box sx={{
@@ -74,9 +80,9 @@ export default function Overlay() {
   const activeMatch = activeGame ? appState.match_data[activeGame] : null;
 
   const renderMainPage = () => {
-    if (!appState || !appState.colours || !appState.setup || !appState.overlay_mode || !appState.casters) return;
+    if (!appState || !appState.colours || !appState.setup || !appState.overlay_mode || !appState.casters || !shownMode) return;
 
-    switch (appState.overlay_mode.mode) {
+    switch (shownMode) {
       case "starting_soon":
         return <StartingSoon 
                 setupData={appState.setup}
@@ -98,7 +104,7 @@ export default function Overlay() {
       case 'roster2':
         return (
           <OWIntermission
-            view={INTERMISSION_SCREENS[appState.overlay_mode.mode] ?? 'cameras'}
+            view={INTERMISSION_SCREENS[shownMode] ?? 'cameras'}
             matchData={activeMatch} colourData={appState.colours} casterData={appState.casters}
             overlayData={appState.overlay_mode} setupData={appState.setup}
           />
@@ -120,6 +126,7 @@ export default function Overlay() {
   return (
     <Box>
       {renderMainPage()}
+      {appState.colours && <PageWipe wipeId={wipeId} colours={appState.colours.background} />}
     </Box>
   );
 }

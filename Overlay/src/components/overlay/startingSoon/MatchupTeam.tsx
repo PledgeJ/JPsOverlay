@@ -5,7 +5,7 @@ import { Team, TeamColour } from '../../../types';
 interface Props {
   team: Team;
   colour: TeamColour;
-  logo: string;   // already checked to be a served URL, or ''
+  logo: string;
 }
 
 // One side of the matchup: big logo with the team name underneath
