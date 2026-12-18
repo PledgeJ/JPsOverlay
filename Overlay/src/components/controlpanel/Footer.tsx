@@ -64,12 +64,14 @@ export function Footer({
       <Button 
         variant="scene" color={ mode=='bans' ? 'live' : undefined } 
         onClick={() => handleSwapScene("bans")}
-        disabled={[null, "ROCKET_LEAGUE"].includes(active_game)}
+        // disabled={[null, "ROCKET_LEAGUE"].includes(active_game)}
+        disabled
       > BANS </Button>
 
       <Button 
         variant="scene" color={ mode=='winner' ? 'live' : undefined } 
         onClick={() => handleSwapScene("winner")}
+        disabled
       > WINNER </Button>
 
       <Typography sx={{ fontSize: 12, color: 'var(--colour-text-mute)', mx: 1, textAlign: 'center' }}>|</Typography>

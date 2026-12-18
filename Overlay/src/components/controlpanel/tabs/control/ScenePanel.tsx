@@ -35,6 +35,7 @@ export function ScenePanel({
         <Button 
           variant="scene" color={ mode=='map_pool' ? 'live' : undefined } 
           onClick={() => handleSwapScene("map_pool")}
+          disabled
         > MAP POOL </Button>
       </Box>
 

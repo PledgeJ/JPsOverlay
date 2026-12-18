@@ -44,7 +44,7 @@ export function MapSlot({ index, label, mapPath, state, winner, bans, theme, vie
     <Box sx={{
       flex: 1, minWidth: 0, borderRadius: '10px', overflow: 'hidden',
       border: `2px solid ${border}`,
-      opacity: state === 'future' ? 0.55 : 1,
+      opacity: state === 'future' ? 0.70 : 1,
       display: 'flex', flexDirection: 'column',
       transition: 'border-color 0.4s ease, opacity 0.4s ease',
     }}>

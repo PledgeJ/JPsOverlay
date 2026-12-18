@@ -28,8 +28,8 @@ export function Sidebar({
         <Button variant='nav' color={page == "ROSTER1" ? 'active' : undefined} onClick={() => handleSetPage("ROSTER1")}>  Roster 1</Button>
         <Button variant='nav' color={page == "ROSTER2" ? 'active' : undefined} onClick={() => handleSetPage("ROSTER2")}>  Roster 2</Button>
         <Button variant='nav' color={page == "CASTERS" ? 'active' : undefined} onClick={() => handleSetPage("CASTERS")}>  Casters </Button>
-        <Button variant='nav' color={page == "COLOURS" ? 'active' : undefined} onClick={() => handleSetPage("COLOURS")}>  Colours </Button>
-        <Button variant='nav' color={page == "MAP_POOL" ? 'active' : undefined} onClick={() => handleSetPage("MAP_POOL")}>Map Pool</Button>
+        <Button disabled variant='nav' color={page == "COLOURS" ? 'active' : undefined} onClick={() => handleSetPage("COLOURS")}>  Colours </Button>
+        <Button disabled variant='nav' color={page == "MAP_POOL" ? 'active' : undefined} onClick={() => handleSetPage("MAP_POOL")}>Map Pool</Button>
       </Box>
 
       <Box 
