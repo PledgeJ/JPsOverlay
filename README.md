@@ -5,7 +5,7 @@
 
 ## How to use
 - Open the overlay, as well as OBS
-- Add a browser source to OBS with the url: `INSERT URL`
+- Add a browser source to OBS with the url: `http://localhost:8080/overlay`
 - Set width and height to 1920 x 1080
 - Scale to fit
 - All other controls are on the control panel
