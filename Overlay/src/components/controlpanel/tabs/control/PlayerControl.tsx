@@ -15,7 +15,7 @@ interface SetupProps {
 }
 
 export function PlayerControl({
-  currentGame, overlayData, changePlayer, players, handleSwapScene, team1Colour, team2Colour, names
+  currentGame, overlayData, changePlayer, handleSwapScene, team1Colour, team2Colour, names
 }: SetupProps): React.JSX.Element {
   const handleTeamChange = (value: number) => (e: React.ChangeEvent<HTMLInputElement>) => {
     changePlayer(e.target.checked ? value : 0, 'team')

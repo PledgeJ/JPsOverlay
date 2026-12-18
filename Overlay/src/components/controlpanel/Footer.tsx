@@ -10,7 +10,6 @@ interface FooterProps {
 
 export function Footer({
   overlayPayload,
-  active_game,
   handleSwapScene,
 }: FooterProps): React.JSX.Element {
   const mode = overlayPayload?.mode

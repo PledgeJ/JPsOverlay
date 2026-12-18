@@ -2,7 +2,6 @@ import { Box, Typography } from "@mui/material";
 import React from 'react'
 import { MatchMap, TeamColours } from "../../../../../types";
 import { getNameFromPath } from "../../../utilities/HandleNames";
-import { SiNamesilo } from "react-icons/si";
 
 
 interface SetupProps {

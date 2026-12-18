@@ -2,7 +2,6 @@ import { Box, Button, Typography } from "@mui/material";
 import React from 'react'
 import { MatchData, OverwatchMatchData, TeamColours } from "../../../../../types";
 import { OWBan } from "./OWBan";
-import { lstat } from "@tauri-apps/plugin-fs";
 
 interface SetupProps {
   matchData: OverwatchMatchData;

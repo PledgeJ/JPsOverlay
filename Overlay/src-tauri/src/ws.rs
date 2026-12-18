@@ -11,7 +11,7 @@ use crate::store::StateStore;
 use std::path::PathBuf;
 
 #[cfg(not(debug_assertions))]
-use axum_embed::ServeEmbed;
+use axum_embed::{FallbackBehavior, ServeEmbed};
 
 #[cfg(not(debug_assertions))]
 use rust_embed::RustEmbed;
@@ -61,7 +61,11 @@ impl WsBroadcaster {
         .nest_service("/logos", ServeDir::new(logos_dir));
 
       #[cfg(not(debug_assertions))]
-      let app = app.fallback_service(ServeEmbed::<Assets>::with_index("index.html"));
+      let app = app.fallback_service(ServeEmbed::<Assets>::with_parameters(
+        Some("index.html".to_owned()),
+        FallbackBehavior::Ok,
+        Some("index.html".to_owned()),
+      ));
 
       #[cfg(debug_assertions)]
       let app = app.fallback_service(ServeDir::new("../dist"));

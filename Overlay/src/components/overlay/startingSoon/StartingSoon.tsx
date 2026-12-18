@@ -1,6 +1,6 @@
 import { Box, Typography } from '@mui/material';
 import React from 'react';
-import { CasterPayload, ColourPayload, OverlayPayload, SetupPayload } from '../../../types';
+import { ColourPayload, OverlayPayload, SetupPayload } from '../../../types';
 import { BAR_HEIGHT, buildTheme, EDGE } from '../theme';
 import { PopUp } from '../intermission/PopUp';
 import { MatchupTeam } from './MatchupTeam';
